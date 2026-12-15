@@ -1,0 +1,46 @@
+{
+  "proje": "IPv4 Paket Parcalama Guvenligi v2.1.0",
+  "rastgelelik_tohumu_seed": 20261201,
+  "bagimsiz_ornek_sayisi": 100,
+  "gecerli_hucre_sayisi": 31,
+  "toplam_paket_grubu": 3100,
+  "toplam_politika_olcumu": 12400,
+  "parca_boyutlari_byte": [
+    8,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "politikalar": [
+    "P1_Stateless",
+    "P2_First_Wins",
+    "P3_Last_Wins",
+    "P4_Strict_Overlap_Rejection"
+  ],
+  "trafik_kategorileri": [
+    "Normal_Unfragmented",
+    "Normal_Fragmented",
+    "Tiny_Fragment",
+    "Overlapping_Fragment",
+    "Out_of_Order",
+    "Incomplete_Fragment"
+  ],
+  "sentetik_imza": "SYNTH_MAL_MARKER18",
+  "pcap_paketi_sayisi": 1910,
+  "etiket_kombinasyonlari": {
+    "0_0": 700,
+    "0_1": 412,
+    "1_0": 1200,
+    "1_1": 788
+  },
+  "ortam_bilgisi": {
+    "isletim_sistemi": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "mimari": "arm64",
+    "cekirdek": 8,
+    "python_surumu": "3.15.2",
+    "scapy_surumu": "2.8.0",
+    "pandas_surumu": "3.1.2"
+  }
+}

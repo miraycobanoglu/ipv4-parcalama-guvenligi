@@ -1,0 +1,70 @@
+{
+  "surum": "2.1.0",
+  "test_grubu": 5000,
+  "parca_boyutlari": [
+    8,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "kategoriler": [
+    "Normal_Unfragmented",
+    "Normal_Fragmented",
+    "Tiny_Fragment",
+    "Overlapping_Fragment",
+    "Out_of_Order",
+    "Incomplete_Fragment"
+  ],
+  "sistem_yuku_oncesi_loadavg": [
+    19.717,
+    9.486,
+    6.472
+  ],
+  "sistem_yuku_sonrasi_loadavg": [
+    18.458,
+    9.395,
+    6.457
+  ],
+  "isletim_sistemi": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "cekirdek": 8,
+  "sonuclar": [
+    {
+      "Politika": "P1_Stateless",
+      "Test_Grubu_Sayisi": 5000,
+      "Toplam_Sure_sn": 0.14888,
+      "Throughput_grup_sn": 33583.6,
+      "CPU_Suresi_sn": 0.14872,
+      "CPU_Kullanimi_%": 99.89,
+      "Tepe_Bellek_KB": 0.77
+    },
+    {
+      "Politika": "P2_First_Wins",
+      "Test_Grubu_Sayisi": 5000,
+      "Toplam_Sure_sn": 0.23913,
+      "Throughput_grup_sn": 20909.3,
+      "CPU_Suresi_sn": 0.23867,
+      "CPU_Kullanimi_%": 99.81,
+      "Tepe_Bellek_KB": 0.81
+    },
+    {
+      "Politika": "P3_Last_Wins",
+      "Test_Grubu_Sayisi": 5000,
+      "Toplam_Sure_sn": 0.21393,
+      "Throughput_grup_sn": 23372.6,
+      "CPU_Suresi_sn": 0.21392,
+      "CPU_Kullanimi_%": 100.0,
+      "Tepe_Bellek_KB": 0.81
+    },
+    {
+      "Politika": "P4_Strict_Overlap_Rejection",
+      "Test_Grubu_Sayisi": 5000,
+      "Toplam_Sure_sn": 0.1843,
+      "Throughput_grup_sn": 27129.1,
+      "CPU_Suresi_sn": 0.1843,
+      "CPU_Kullanimi_%": 100.0,
+      "Tepe_Bellek_KB": 0.81
+    }
+  ]
+}

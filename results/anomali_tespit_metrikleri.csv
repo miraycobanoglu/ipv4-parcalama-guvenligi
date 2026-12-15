@@ -1,0 +1,5 @@
+Politika,TP,FP,TN,FN,Precision_%,Recall_%,F1_Skoru_%,FPR_%
+P1_Stateless,0,0,1900,1200,0.0,0.0,0.0,0.0
+P2_First_Wins,1200,0,1900,0,100.0,100.0,100.0,0.0
+P3_Last_Wins,1200,0,1900,0,100.0,100.0,100.0,0.0
+P4_Strict_Overlap_Rejection,1200,0,1900,0,100.0,100.0,100.0,0.0
