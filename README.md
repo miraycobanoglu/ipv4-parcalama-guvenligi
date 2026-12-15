@@ -215,6 +215,7 @@ ipv4-parcalama-guvenligi/
 
 **macOS / Linux:**
 ```bash
+cd ipv4-parcalama-guvenligi
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
@@ -222,6 +223,7 @@ pip install -r requirements.txt
 
 **Windows (PowerShell):**
 ```powershell
+cd ipv4-parcalama-guvenligi
 py -m venv venv
 .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -229,6 +231,7 @@ pip install -r requirements.txt
 
 **Windows (CMD):**
 ```cmd
+cd ipv4-parcalama-guvenligi
 py -m venv venv
 venv\Scripts\activate.bat
 pip install -r requirements.txt
