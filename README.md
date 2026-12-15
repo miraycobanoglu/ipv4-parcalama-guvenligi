@@ -122,14 +122,15 @@ Bu proje, IPv4 ağlarında paket parçalama (fragmentation) tabanlı kaçınma s
 
 #### PCAPNG Paket Düzeyi İnceleme ve Wireshark Kayıtları
 ![PCAPNG Paket Analizi](results/grafikler/sekil5_wireshark_paket_analizi.png)
-![Wireshark Ekran Görüntüsü - Parçalanmış Trafik Filtresi](results/wireshark2.png)
+![Wireshark Ekran Görüntüsü - Parçalanmış Trafik Filtresi](results/wireshark.png)
+![Wireshark Ekran Görüntüsü - Tüm PCAPNG Akışı](results/wireshark2.png)
 
 ---
 
 ## 6. Rapor ve Sunum Dosyaları
 
 - **Bilimsel Bildiri (IEEE İki Sütun PDF):** [`docs/IPv4_Parcalama_Bildiri.pdf`](docs/IPv4_Parcalama_Bildiri.pdf)
-- **Proje Sunumu (10 Slayt PPTX):** [`docs/IPv4_Parcalama_Sunumu.pptx`](docs/IPv4_Parcalama_Sunumu.pptx) *(Dosya adını değiştirmeden yüklersen bağlantıyı dosya adına göre güncelle)*
+- **Proje Sunumu (10 Slayt PPTX):** [`docs/IPv4_Parcalama_Sunumu.pptx`](docs/IPv4_Parcalama_Sunumu.pptx) *(Sunum dosyasının adını değiştirmeden yüklersen bağlantıyı dosya adına göre güncelle)*
 - **Deney Protokolü:** [`docs/deney_protokolu.md`](docs/deney_protokolu.md)
 - **3 Düğümlü Topoloji Yönergesi:** [`lab_topology/README_TOPOLOJI.md`](lab_topology/README_TOPOLOJI.md)
 
@@ -204,3 +205,90 @@ ipv4-parcalama-guvenligi/
         ├── sekil3_gecikme_bootstrap_ci.png
         ├── sekil4_suricata_karsilastirma.png
         └── sekil5_wireshark_paket_analizi.png
+```
+
+---
+
+## 9. Kurulum ve Çalıştırma
+
+### 9.1. Python Ortamı Kurulumu (Python 3.10+)
+
+**macOS / Linux:**
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+**Windows (PowerShell):**
+```powershell
+py -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+**Windows (CMD):**
+```cmd
+py -m venv venv
+venv\Scripts\activate.bat
+pip install -r requirements.txt
+```
+
+### 9.2. Deney ve Analiz Adımları
+
+Aşağıdaki betikler sırasıyla proje ana dizininden çalıştırılır:
+
+```bash
+python src/01_paket_dogrulama_testi.py
+python src/02_deney_motoru_v2.py
+python src/03_suricata_karsilastir.py
+python src/04_istatistik_analiz.py
+python src/05_kaynak_olcumu.py
+```
+
+> **Suricata Notu:** Sistemde Suricata 8.x kuruluysa 3. adımdan önce aşağıdaki komutla PCAP kaydı yeniden analiz edilebilir; kurulu değilse arşivdeki hazır `results/suricata_logs/eve.json` dosyası otomatik olarak kullanılır:
+> ```bash
+> suricata -c suricata_config/suricata_v2.yaml -r data/deney_trafigi_v2.pcap -l results/suricata_logs
+> ```
+
+### 9.3. 3 Düğümlü Laboratuvar Topolojisi (İsteğe Bağlı)
+
+Gerçek yönlendirici (`MTU = 68B`) üzerinde canlı parçalama testi yapmak için:
+
+```bash
+cd lab_topology
+docker compose up -d
+docker exec ipv4_frag_sender python3 -c "from scapy.all import IP,UDP,Raw,send; send(IP(dst='10.10.2.2')/UDP(sport=12345,dport=9999)/Raw(b'A'*32+b'SYNTH_MAL_MARKER18'+b'B'*70))"
+docker compose down
+```
+
+Linux üzerinde Mininet ile çalıştırmak için:
+
+```bash
+sudo python3 lab_topology/mininet_topo.py
+```
+
+---
+
+## 10. Teslim ve Doğrulama Kontrol Listesi
+
+- [x] IEEE iki sütunlu bilimsel bildiri PDF formatında mevcut (`docs/IPv4_Parcalama_Bildiri.pdf`).
+- [x] 10 slaytlık proje sunumu mevcut (`docs/`).
+- [x] 7/7 paket geçerliliği ve politika birim testi başarılı (`results/birim_testi_raporu.json`).
+- [x] Ampirik pilot elemesi ve sabit tohum (`SEED = 20261201`) belgelenmiş (`results/pilot_sonuclari.json`).
+- [x] 12.400 ölçümlük ham CSV, 1.910 paketlik `.pcap` / `.pcapng` ve veri manifesti mevcut (`data/`).
+- [x] Bağımsız PCAP doğrulaması ve Suricata 8.0.8 `eve.json` karşılaştırması eklenmiş (`results/`).
+- [x] Bağımsız örnek düzeyinde (`n = 100`) Bootstrap %95 GA, Friedman ve Holm-Wilcoxon testleri tamamlanmış.
+- [x] 6 adet 300 DPI grafik (`sekil0`–`sekil5`) ve Wireshark ekran görüntüleri eklenmiş.
+- [x] 3 düğümlü Docker Compose ve Mininet laboratuvar topolojisi eklenmiş (`lab_topology/`).
+
+---
+
+## 11. Bilimsel Dürüstlük
+
+Bu depoda yalnızca fiilen çalıştırılan deneylerin ham verileri, manifestleri ve istatistiksel çıktıları raporlanmıştır. Pasif IDS alarmları aktif engelleme olarak sunulmamış; bellek içi karar süresi, paket serileştirme ve yerel loopback soket aktarımı ayrı katmanlarda raporlanmıştır.
+
+---
+
+**Yazar:** Miray Çobanoğlu — İstanbul Esenyurt Üniversitesi, Bilgisayar Mühendisliği Bölümü  
+**Arşiv Sürümü:** `v2.1.0`
