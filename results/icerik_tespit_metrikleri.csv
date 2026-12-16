@@ -1,0 +1,9 @@
+Politika,Degerlendirme_Turu,TP,FP,TN,FN,Precision_%,Recall_%,F1_Skoru_%,FPR_%
+P1_Stateless,Politika_Koruma_Karari (DROP),1002,0,700,1398,100.0,41.75,58.91,0.0
+P1_Stateless,Saf_Imza_Tespiti,1002,0,1112,986,100.0,50.4,67.02,0.0
+P2_First_Wins,Politika_Koruma_Karari (DROP),2029,0,700,371,100.0,84.54,91.62,0.0
+P2_First_Wins,Saf_Imza_Tespiti,1648,0,1112,340,100.0,82.9,90.65,0.0
+P3_Last_Wins,Politika_Koruma_Karari (DROP),2053,0,700,347,100.0,85.54,92.21,0.0
+P3_Last_Wins,Saf_Imza_Tespiti,1672,0,1112,316,100.0,84.1,91.37,0.0
+P4_Strict_Overlap_Rejection,Politika_Koruma_Karari (DROP),2400,0,700,0,100.0,100.0,100.0,0.0
+P4_Strict_Overlap_Rejection,Saf_Imza_Tespiti,1268,0,1112,720,100.0,63.78,77.89,0.0

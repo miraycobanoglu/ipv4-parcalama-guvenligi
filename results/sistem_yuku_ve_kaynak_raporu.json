@@ -1,0 +1,134 @@
+{
+  "surum": "2.2.0",
+  "kayit_notu": "13 Aralik 2026 dusuk sistem yuklu 10 tekrarli kosum; ham tekrar verileri results/kaynak_tuketimi_tekrarlar.csv ve deney verileri data/deney_sonuclari_ham_v2.csv icindedir.",
+  "tekrar_sayisi": 10,
+  "test_grubu_tekrar_basi": 5000,
+  "parca_boyutlari": [
+    8,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "kategoriler": [
+    "Normal_Unfragmented",
+    "Normal_Fragmented",
+    "Tiny_Fragment",
+    "Overlapping_Fragment",
+    "Out_of_Order",
+    "Incomplete_Fragment"
+  ],
+  "olcum_metodolojisi": {
+    "cpu_hesaplama": "Tek is parcacikli Python surecinde CPU suresi (time.process_time) / duvar saati suresi (time.perf_counter) orani tek cekirdek doygunlugunu (en fazla %100), bunun mantiksal cekirdek sayisina bolumu sistem geneli CPU payini verir.",
+    "bellek_kapsami": "Python_Yigin_Tepe_Bellek_KB yalnizca politika degerlendirme dongusu sirasinda tracemalloc ile izlenen Python yigin (heap) artisini; Surec_Tepe_RSS_MB ise Python yorumlayicisi ve kutuphaneler dahil surecin os/ru_maxrss tepe yerlesik bellegini gosterir."
+  },
+  "ortam_bilgileri": {
+    "isletim_sistemi": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "islemci": "Apple M2",
+    "mimari": "arm64",
+    "mantiksal_cekirdek": 8,
+    "toplam_ram_gb": 16.0,
+    "python_surumu": "3.15.2",
+    "kutuphaneler": {
+      "scapy": "2.8.0",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "uptime_oncesi_loadavg": [
+    1.54,
+    1.62,
+    2.31
+  ],
+  "sistem_yuku_baslangic_loadavg": [
+    2.917,
+    1.94,
+    2.375
+  ],
+  "sistem_yuku_bitis_loadavg": [
+    3.483,
+    2.074,
+    2.419
+  ],
+  "ozet_sonuclar": [
+    {
+      "Politika": "P1_Stateless",
+      "Tekrar_Sayisi": 10,
+      "Test_Grubu_Sayisi": 5000,
+      "Toplam_Sure_Ort_sn": 0.14092,
+      "Toplam_Sure_SS_sn": 0.00159,
+      "Toplam_Sure_Medyan_sn": 0.14008,
+      "Toplam_Sure_IQR_sn": 0.00144,
+      "Throughput_Ort_grup_sn": 35484.4,
+      "Throughput_SS_grup_sn": 396.0,
+      "Throughput_Medyan_grup_sn": 35694.6,
+      "Throughput_IQR_grup_sn": 364.4,
+      "CPU_Suresi_Ort_sn": 0.14092,
+      "Tek_Cekirdek_CPU_Orani_Ort_%": 99.99,
+      "Sistem_Geneli_CPU_Payi_Ort_%": 12.5,
+      "Python_Yigin_Tepe_Bellek_Ort_KB": 0.82,
+      "Python_Yigin_Tepe_Bellek_Maks_KB": 0.88,
+      "Surec_Tepe_RSS_MB": 96.56
+    },
+    {
+      "Politika": "P2_First_Wins",
+      "Tekrar_Sayisi": 10,
+      "Test_Grubu_Sayisi": 5000,
+      "Toplam_Sure_Ort_sn": 0.22111,
+      "Toplam_Sure_SS_sn": 0.00249,
+      "Toplam_Sure_Medyan_sn": 0.22098,
+      "Toplam_Sure_IQR_sn": 0.00146,
+      "Throughput_Ort_grup_sn": 22616.0,
+      "Throughput_SS_grup_sn": 253.9,
+      "Throughput_Medyan_grup_sn": 22626.2,
+      "Throughput_IQR_grup_sn": 149.4,
+      "CPU_Suresi_Ort_sn": 0.2211,
+      "Tek_Cekirdek_CPU_Orani_Ort_%": 100.0,
+      "Sistem_Geneli_CPU_Payi_Ort_%": 12.5,
+      "Python_Yigin_Tepe_Bellek_Ort_KB": 0.83,
+      "Python_Yigin_Tepe_Bellek_Maks_KB": 0.9,
+      "Surec_Tepe_RSS_MB": 96.56
+    },
+    {
+      "Politika": "P3_Last_Wins",
+      "Tekrar_Sayisi": 10,
+      "Test_Grubu_Sayisi": 5000,
+      "Toplam_Sure_Ort_sn": 0.21289,
+      "Toplam_Sure_SS_sn": 0.00375,
+      "Toplam_Sure_Medyan_sn": 0.21255,
+      "Toplam_Sure_IQR_sn": 0.00234,
+      "Throughput_Ort_grup_sn": 23493.0,
+      "Throughput_SS_grup_sn": 412.2,
+      "Throughput_Medyan_grup_sn": 23524.2,
+      "Throughput_IQR_grup_sn": 258.4,
+      "CPU_Suresi_Ort_sn": 0.21281,
+      "Tek_Cekirdek_CPU_Orani_Ort_%": 99.97,
+      "Sistem_Geneli_CPU_Payi_Ort_%": 12.5,
+      "Python_Yigin_Tepe_Bellek_Ort_KB": 0.83,
+      "Python_Yigin_Tepe_Bellek_Maks_KB": 0.87,
+      "Surec_Tepe_RSS_MB": 96.56
+    },
+    {
+      "Politika": "P4_Strict_Overlap_Rejection",
+      "Tekrar_Sayisi": 10,
+      "Test_Grubu_Sayisi": 5000,
+      "Toplam_Sure_Ort_sn": 0.18533,
+      "Toplam_Sure_SS_sn": 0.00342,
+      "Toplam_Sure_Medyan_sn": 0.1845,
+      "Toplam_Sure_IQR_sn": 0.00333,
+      "Throughput_Ort_grup_sn": 26987.4,
+      "Throughput_SS_grup_sn": 497.6,
+      "Throughput_Medyan_grup_sn": 27100.0,
+      "Throughput_IQR_grup_sn": 481.3,
+      "CPU_Suresi_Ort_sn": 0.18532,
+      "Tek_Cekirdek_CPU_Orani_Ort_%": 100.0,
+      "Sistem_Geneli_CPU_Payi_Ort_%": 12.5,
+      "Python_Yigin_Tepe_Bellek_Ort_KB": 0.84,
+      "Python_Yigin_Tepe_Bellek_Maks_KB": 0.87,
+      "Surec_Tepe_RSS_MB": 96.56
+    }
+  ]
+}

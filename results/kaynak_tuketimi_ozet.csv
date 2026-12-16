@@ -1,0 +1,5 @@
+Politika,Tekrar_Sayisi,Test_Grubu_Sayisi,Toplam_Sure_Ort_sn,Toplam_Sure_SS_sn,Toplam_Sure_Medyan_sn,Toplam_Sure_IQR_sn,Throughput_Ort_grup_sn,Throughput_SS_grup_sn,Throughput_Medyan_grup_sn,Throughput_IQR_grup_sn,CPU_Suresi_Ort_sn,Tek_Cekirdek_CPU_Orani_Ort_%,Sistem_Geneli_CPU_Payi_Ort_%,Python_Yigin_Tepe_Bellek_Ort_KB,Python_Yigin_Tepe_Bellek_Maks_KB,Surec_Tepe_RSS_MB
+P1_Stateless,10,5000,0.14092,0.00159,0.14008,0.00144,35484.4,396.0,35694.6,364.4,0.14092,99.99,12.5,0.82,0.88,96.56
+P2_First_Wins,10,5000,0.22111,0.00249,0.22098,0.00146,22616.0,253.9,22626.2,149.4,0.2211,100.0,12.5,0.83,0.9,96.56
+P3_Last_Wins,10,5000,0.21289,0.00375,0.21255,0.00234,23493.0,412.2,23524.2,258.4,0.21281,99.97,12.5,0.83,0.87,96.56
+P4_Strict_Overlap_Rejection,10,5000,0.18533,0.00342,0.1845,0.00333,26987.4,497.6,27100.0,481.3,0.18532,100.0,12.5,0.84,0.87,96.56

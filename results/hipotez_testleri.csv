@@ -1,0 +1,7 @@
+Karsilastirma,Orneklem_Birimi,Friedman_Chi2,Friedman_p,Kendalls_W,Wilcoxon_W,Ham_p,Etki_Buyuklugu_r,Holm_Duzeltmeli_p,Anlamli_alpha_0_05
+P1: Stateless vs P2: First-Wins,Bagimsiz_Ornek_ID (n=100),300.0,9.949e-65,1.0,0.0,3.897e-18,0.8682,2.338e-17,Evet
+P1: Stateless vs P3: Last-Wins,Bagimsiz_Ornek_ID (n=100),300.0,9.949e-65,1.0,0.0,3.897e-18,0.8682,2.338e-17,Evet
+P1: Stateless vs P4: Strict Overlap Rej.,Bagimsiz_Ornek_ID (n=100),300.0,9.949e-65,1.0,0.0,3.897e-18,0.8682,2.338e-17,Evet
+P2: First-Wins vs P3: Last-Wins,Bagimsiz_Ornek_ID (n=100),300.0,9.949e-65,1.0,0.0,3.897e-18,0.8682,2.338e-17,Evet
+P2: First-Wins vs P4: Strict Overlap Rej.,Bagimsiz_Ornek_ID (n=100),300.0,9.949e-65,1.0,0.0,3.897e-18,0.8682,2.338e-17,Evet
+P3: Last-Wins vs P4: Strict Overlap Rej.,Bagimsiz_Ornek_ID (n=100),300.0,9.949e-65,1.0,0.0,3.897e-18,0.8682,2.338e-17,Evet

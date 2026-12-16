@@ -1,0 +1,38 @@
+{
+  "surum": "2.1.0",
+  "SEED": 20261201,
+  "aday_hucre": 36,
+  "ust_hedef_olcum": 14400,
+  "elenen_hucre": 5,
+  "elenen_olcum": 2000,
+  "gecerli_hucre": 31,
+  "hedef_gecerli_olcum": 12400,
+  "ip_yuku_byte": 128,
+  "elenen_detay": [
+    {
+      "kategori": "Normal_Unfragmented",
+      "boyut": 16,
+      "neden": "Parcalanmamis trafikte boyut faktoru degisiklik yaratmiyor (parca=1)"
+    },
+    {
+      "kategori": "Normal_Unfragmented",
+      "boyut": 24,
+      "neden": "Parcalanmamis trafikte boyut faktoru degisiklik yaratmiyor (parca=1)"
+    },
+    {
+      "kategori": "Normal_Unfragmented",
+      "boyut": 32,
+      "neden": "Parcalanmamis trafikte boyut faktoru degisiklik yaratmiyor (parca=1)"
+    },
+    {
+      "kategori": "Normal_Unfragmented",
+      "boyut": 48,
+      "neden": "Parcalanmamis trafikte boyut faktoru degisiklik yaratmiyor (parca=1)"
+    },
+    {
+      "kategori": "Normal_Unfragmented",
+      "boyut": 64,
+      "neden": "Parcalanmamis trafikte boyut faktoru degisiklik yaratmiyor (parca=1)"
+    }
+  ]
+}
