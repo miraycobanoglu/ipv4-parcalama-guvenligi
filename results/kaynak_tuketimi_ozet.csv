@@ -1,5 +1,0 @@
-Politika,Test_Grubu_Sayisi,Toplam_Sure_sn,Throughput_grup_sn,CPU_Suresi_sn,CPU_Kullanimi_%,Tepe_Bellek_KB
-P1_Stateless,5000,0.14888,33583.6,0.14872,99.89,0.77
-P2_First_Wins,5000,0.23913,20909.3,0.23867,99.81,0.81
-P3_Last_Wins,5000,0.21393,23372.6,0.21392,100.0,0.81
-P4_Strict_Overlap_Rejection,5000,0.1843,27129.1,0.1843,100.0,0.81

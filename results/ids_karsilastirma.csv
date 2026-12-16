@@ -1,7 +1,0 @@
-Trafik_Kategorisi,Grup_Sayisi,Icerik_GT,Anomali_GT,Suricata_Imza_Alarmi_%,Suricata_Protokol_Anomalisi_%,P1_Stateless_Imza_%,P2_FirstWins_Imza_%,P3_LastWins_Imza_%,P4_Strict_DROP_%,P4_Strict_Anomali_%
-Overlapping_Fragment,60,0/1,1,43.33,100.0,81.67,43.33,38.33,100.0,100.0
-Out_of_Order,60,1,0,100.0,0.0,35.0,100.0,100.0,100.0,0.0
-Normal_Fragmented,60,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-Tiny_Fragment,60,1,0,100.0,0.0,36.67,100.0,100.0,100.0,0.0
-Normal_Unfragmented,10,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-Incomplete_Fragment,60,0/1,1,0.0,0.0,1.67,33.33,33.33,100.0,100.0
