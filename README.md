@@ -291,8 +291,3 @@ sudo python3 lab_topology/mininet_topo.py
 
 ---
 
-## 11. Bilimsel Dürüstlük
-
-Bu depoda yalnızca fiilen çalıştırılan deneylerin ham verileri, manifestleri ve istatistiksel çıktıları raporlanmıştır. Pasif IDS alarmları aktif engelleme olarak sunulmamış; bellek içi karar süresi, paket serileştirme ve yerel loopback soket aktarımı ayrı katmanlarda raporlanmıştır.
-
-**Yazar:** Miray Çobanoğlu (`miraycobanogluu@gmail.com` · ORCID: `0009-0009-2929-5918`) — İstanbul Esenyurt Üniversitesi, Bilgisayar Mühendisliği Bölümü
