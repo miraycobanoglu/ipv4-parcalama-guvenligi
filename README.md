@@ -1,16 +1,22 @@
 # IPv4 Paket Parçalama Güvenliğinde Yeniden Birleştirme Politikalarının Tespit Başarımı ve Hesaplama Maliyeti Açısından Karşılaştırmalı Analizi
 
-## 1. Proje Hakkında
-
-Bu depo, IPv4 ağlarında paket parçalama (*fragmentation*) tabanlı kaçınma ve anomali senaryolarına karşı dört farklı soyut yeniden birleştirme politikasının tehdit engelleme (*DROP*), saf imza tespiti, protokol anomalisi tespiti ve hesaplama maliyeti açısından kontrollü ve tekrarlanabilir karşılaştırmalı analizini kapsamaktadır.
-
-Çalışma dört temel bileşenden oluşmaktadır:
-1. **Kontrollü Deney Motoru ve İstatistiksel Analiz:** 6 trafik kategorisi ve `8–64 B` parça boyutları altında, içerik etiketi ile protokol geçerliliğinin birbirinden bağımsız kurgulandığı `31` geçerli hücreden `12.400` politika ölçümü (`3.100` akış grubu) ve `n = 100` eşleştirilmiş örnek kimliği (`Ornek_ID`) düzeyinde Bootstrap `%95` güven aralıkları, Friedman ve Holm düzeltmeli Wilcoxon testleri.
-2. **Düşük Sistem Yükünde Çoklu Tekrarlı Kaynak Ölçümü:** `src/05_kaynak_olcumu.py` (`v2.2.0`) ile düşük sistem yükünde (`uptime: 1,54 / 1,62 / 2,31`; `loadavg: [2,917; 1,940; 2,375] → [3,483; 2,074; 2,419]`) `10` bağımsız tekrar × `5.000` akış grubu ölçümü; tek çekirdek ve 8 çekirdek sistem geneli CPU payı ayrımı ile `tracemalloc` (yığın KB) ve `ru_maxrss` (süreç tepe RSS MB) kapsamları.
-3. **Bağımsız IDS ve Paket Doğrulaması (Suricata 8.0.8 & Wireshark):** `1.910` paketlik (`310` akış grubu) `.pcap` / `.pcapng` kaydının paket düzeyinde doğrulanması, çevrimdışı pasif Suricata `8.0.8 RELEASE` karşılaştırması ve Wireshark paket incelemesi.
-4. **3 Düğümlü Laboratuvar Topolojisi (İsteğe Bağlı / Yürütülmemiş):** Düşük MTU (`MTU = 68 B`) yönlendirici senaryosu için `lab_topology/` altında Docker Compose ve Mininet kurulum dosyaları.
+Bu depo, IPv4 ağlarında paket parçalama (*fragmentation*) tabanlı kaçınma ve anomali senaryolarına karşı dört soyut yeniden birleştirme politikasının tehdit engelleme (*DROP*), saf imza tespiti, protokol anomalisi tespiti ve hesaplama maliyeti açısından kontrollü ve tekrarlanabilir karşılaştırmalı analizini içerir.
 
 > **Önemli Not:** Değerlendirilen dört politika (`P1`–`P4`) soyut algoritmik modellerdir; belirli bir Linux, BSD veya Windows çekirdeğinin birebir kopyası oldukları iddia edilmemektedir. Bu çalışmada çok düğümlü canlı yönlendirici deneyi fiilen yürütülmemiştir; `12.400` ölçümlük ana veri seti ve `1.910` paketlik `.pcap` / `.pcapng` kaydı tek düğümlü ortamda sabit rastgelelik tohumu (`SEED = 20261201`) ve çevrimdışı pasif Suricata `8.0.8` ile üretilmiştir. `lab_topology/` dosyaları gelecekteki canlı ağ testleri için isteğe bağlı yapılandırma olarak sunulmaktadır.
+
+---
+
+## 1. Proje Ne İşe Yarar ve Nasıl Çalışır?
+
+IPv4 ağlarında paketler farklı MTU sınırlarından geçerken `8 B` bloklar hâlinde parçalara bölünür (`RFC 791`). Parça boyutu ve *fragment offset* alanlarının kullanımı; durumsuz paket filtrelerinin küçük parçalara (*Tiny Fragment*) karşı yetersiz kalmasına, durum bilgili güvenlik cihazlarının ise çakışan bayt aralıklarını hedef işletim sisteminden farklı yorumlayarak atlatılmasına yol açabilir.
+
+Bu projede dört farklı yeniden birleştirme davranışı aynı kontrollü deney düzeneğinde yan yana incelenir:
+1. **Kontrollü Deney Motoru ve İstatistiksel Analiz:** 6 trafik kategorisi ve `8–64 B` parça boyutları altında, içerik etiketi ile protokol geçerliliğinin birbirinden bağımsız kurgulandığı `31` geçerli hücreden `12.400` politika ölçümü (`3.100` akış grubu) üretilir. Çıkarımsal testler `n = 100` eşleştirilmiş örnek kimliği (`Ornek_ID`) düzeyinde Bootstrap `%95` güven aralıkları, Friedman ve Holm düzeltmeli Wilcoxon testleriyle değerlendirilir.
+2. **Düşük Sistem Yükünde Çoklu Tekrarlı Kaynak Ölçümü:** `src/05_kaynak_olcumu.py` (`v2.2.0`) ile düşük sistem yükünde (`uptime: 1,54 / 1,62 / 2,31`; `loadavg: [2,917; 1,940; 2,375] → [3,483; 2,074; 2,419]`) `10` bağımsız tekrar × `5.000` akış grubu ölçümü yapılır; tek çekirdek ve 8 çekirdek sistem geneli CPU payı ayrımı ile `tracemalloc` (yığın KB) ve `ru_maxrss` (süreç tepe RSS MB) kapsamları raporlanır.
+3. **Bağımsız IDS ve Paket Doğrulaması (Suricata 8.0.8 & Wireshark):** `1.910` paketlik (`310` akış grubu) `.pcap` / `.pcapng` kaydı paket düzeyinde doğrulanır, çevrimdışı pasif Suricata `8.0.8 RELEASE` çıktılarıyla karşılaştırılır ve Wireshark ile incelenir.
+4. **3 Düğümlü Laboratuvar Topolojisi (İsteğe Bağlı / Yürütülmedi):** Düşük MTU (`MTU = 68 B`) yönlendirici senaryosu için `lab_topology/` altında Docker Compose ve Mininet kurulum dosyaları yer alır.
+
+---
 
 ## 2. Projenin Amaçları
 
@@ -20,6 +26,8 @@ Bu depo, IPv4 ağlarında paket parçalama (*fragmentation*) tabanlı kaçınma 
 * Bellek içi karar süresi, paket serileştirme süresi ve yerel `127.0.0.1` loopback UDP soketi aktarım süresini 3 katmanda ayrıştırmak ve loopback süresini gerçek ağ gecikmesi olarak yorumlamamak.
 * Bağımsız örnek düzeyinde (`n = 100`) eşleştirilmiş Bootstrap `%95` güven aralıkları, Friedman ve Holm düzeltmeli Wilcoxon testleriyle istatistiksel anlamlılığı göstermek.
 * Python modellerinin dış geçerliliğini çevrimdışı pasif Suricata `8.0.8` (aktif `DROP` yapmayan IDS) ve Wireshark paket analiziyle doğrulamak.
+
+---
 
 ## 3. Kullanılan Teknolojiler ve Ortam
 
@@ -33,6 +41,8 @@ Bu depo, IPv4 ağlarında paket parçalama (*fragmentation*) tabanlı kaçınma 
 | Suricata | `8.0.8 RELEASE` | Çevrimdışı PCAP üzerinde pasif IDS imza ve anomali doğrulaması |
 | Wireshark | PCAPNG paket inceleme | Parça ofsetleri, MF bayrakları ve çakışma alanlarının görsel doğrulaması |
 | Docker Compose / Mininet | 3 düğümlü (`MTU = 68 B`) | İsteğe bağlı yönlendirici parçalama laboratuvar kurulumu (yürütülmedi) |
+
+---
 
 ## 4. Deney Tasarımı ve Politikalar
 
@@ -61,6 +71,8 @@ Bu depo, IPv4 ağlarında paket parçalama (*fragmentation*) tabanlı kaçınma 
 | `Overlapping_Fragment` | `0` ve `1` (`%20` Temiz / `%80` Zararlı) | `1` (Anomali — İleri/Geri Çakışma) | `6` (`8–64 B`) | 600 |
 | `Out_of_Order` | `1` (Zararlı İmza) | `0` (Geçerli — Ters Sıralı) | `6` (`8–64 B`) | 600 |
 | `Incomplete_Fragment` | `0` ve `1` (`%50` Temiz / `%50` Zararlı) | `1` (Anomali — Son `MF = 0` Eksik) | `6` (`8–64 B`) | 600 |
+
+---
 
 ## 5. Öne Çıkan Deney Sonuçları ve Görseller
 
@@ -106,6 +118,8 @@ Bu depo, IPv4 ağlarında paket parçalama (*fragmentation*) tabanlı kaçınma 
 * Wireshark Ekran Görüntüleri: `results/grafikler/bbmd_sekil7_wireshark_ekran.png` (`results/wireshark.png` ve `results/wireshark2.png`)
 * Suricata 8.0.8 Pasif Alarm Karşılaştırması: `results/grafikler/bbmd_sekil8_suricata_karsilastirma.png`
 
+---
+
 ## 6. Rapor ve Revizyon Belgeleri
 
 * **BBMD Araştırma Makalesi (Word):** `docs/BBMD_IPv4_Parcalama_Makale.docx`
@@ -115,6 +129,8 @@ Bu depo, IPv4 ağlarında paket parçalama (*fragmentation*) tabanlı kaçınma 
 * **Deney Protokolü:** `docs/deney_protokolu.md`
 * **3 Düğümlü Topoloji Yönergesi:** `lab_topology/README_TOPOLOJI.md`
 
+---
+
 ## 7. Deneysel Sınırlamalar
 
 * `P1`–`P4` politikaları soyut algoritmik modellerdir; belirli bir Linux, BSD veya Windows çekirdeğinin birebir kopyası değildir.
@@ -122,6 +138,8 @@ Bu depo, IPv4 ağlarında paket parçalama (*fragmentation*) tabanlı kaçınma 
 * `lab_topology/` (`MTU = 68 B`) Docker Compose ve Mininet kurulumları ek yapılandırma olarak sunulmaktadır; canlı çok düğümlü deney fiilen yürütülmemiştir.
 * Suricata `8.0.8` pasif IDS modunda çalıştırılmıştır; üretilen alarmlar aktif paket düşürme (`DROP`) olarak yorumlanmamıştır.
 * Çalışma yalnızca IPv4 ve sentetik `SYNTH_MAL_MARKER18` işaretleyicisi ile sınırlıdır; IPv6 genişletme başlıkları (`RFC 5722`, `RFC 8200`) kapsam dışındadır.
+
+---
 
 ## 8. Proje Klasör Yapısı
 
@@ -190,3 +208,91 @@ ipv4-parcalama-guvenligi/
         ├── sekil3_gecikme_bootstrap_ci.png
         ├── sekil4_suricata_karsilastirma.png
         └── sekil5_wireshark_paket_analizi.png
+```
+
+---
+
+## 9. Kurulum ve Çalıştırma
+
+### 9.1. Python Ortamı Kurulumu (Python 3.10+)
+
+**macOS / Linux:**
+```bash
+git clone [https://github.com/miraycobanoglu/ipv4-parcalama-guvenligi.git](https://github.com/miraycobanoglu/ipv4-parcalama-guvenligi.git)
+cd ipv4-parcalama-guvenligi
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+**Windows (PowerShell):**
+```powershell
+git clone [https://github.com/miraycobanoglu/ipv4-parcalama-guvenligi.git](https://github.com/miraycobanoglu/ipv4-parcalama-guvenligi.git)
+cd ipv4-parcalama-guvenligi
+py -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+**Windows (CMD):**
+```cmd
+git clone [https://github.com/miraycobanoglu/ipv4-parcalama-guvenligi.git](https://github.com/miraycobanoglu/ipv4-parcalama-guvenligi.git)
+cd ipv4-parcalama-guvenligi
+py -m venv venv
+venv\Scripts\activate.bat
+pip install -r requirements.txt
+```
+
+### 9.2. Deney ve Analiz Adımları
+
+Aşağıdaki betikler sırasıyla proje ana dizininden çalıştırılır:
+```bash
+python src/01_paket_dogrulama_testi.py
+python src/02_deney_motoru_v2.py
+python src/03_suricata_karsilastir.py
+python src/04_istatistik_analiz.py
+python src/05_kaynak_olcumu.py
+```
+
+> **Suricata Notu:** Sistemde Suricata 8.x kuruluysa 3. adımdan önce aşağıdaki komutla PCAP kaydı yeniden analiz edilebilir; kurulu değilse arşivdeki hazır `results/suricata_logs/eve.json` dosyası otomatik olarak kullanılır:
+> ```bash
+> suricata -c suricata_config/suricata_v2.yaml -r data/deney_trafigi_v2.pcap -l results/suricata_logs
+> ```
+
+### 9.3. 3 Düğümlü Laboratuvar Topolojisi (İsteğe Bağlı / Yürütülmedi)
+
+`lab_topology/` altındaki dosyalar gelecekteki canlı testler içindir; bu çalışmada çok düğümlü deney fiilen yürütülmemiştir. İsteğe bağlı çalıştırma adımları:
+
+```bash
+cd lab_topology
+docker compose up -d
+docker exec ipv4_frag_sender python3 -c "from scapy.all import IP,UDP,Raw,send; send(IP(dst='10.10.2.2')/UDP(sport=12345,dport=9999)/Raw(b'A'*32+b'SYNTH_MAL_MARKER18'+b'B'*70))"
+docker compose down
+```
+
+Linux üzerinde Mininet ile çalıştırmak için:
+```bash
+sudo python3 lab_topology/mininet_topo.py
+```
+
+---
+
+## 10. Teslim ve Doğrulama Kontrol Listesi
+
+* BBMD Word şablonuna uygun makale ve kontrol PDF'si mevcut (`docs/BBMD_IPv4_Parcalama_Makale.docx`, `docs/BBMD_Makale_Kontrol.pdf`).
+* Revizyon yanıt tablosu ve beyanlar belgesi eklenmiş (`docs/BBMD_Revizyon_Yanit_Tablosu.docx`, `docs/BBMD_Beyanlar_Belgesi.docx` / `.pdf`).
+* `7/7` paket geçerliliği ve politika birim testi başarılı (`results/birim_testi_raporu.json`).
+* Ampirik pilot elemesi ve sabit tohum (`SEED = 20261201`) belgelenmiş (`results/pilot_sonuclari.json`).
+* `12.400` ölçümlük ham CSV, `1.910` paketlik `.pcap` / `.pcapng` ve veri manifesti mevcut (`data/`).
+* Bağımsız PCAP doğrulaması ve pasif Suricata `8.0.8` `eve.json` karşılaştırması eklenmiş (`results/`).
+* Bağımsız örnek düzeyinde (`n = 100`) Bootstrap `%95` GA, Friedman ve Holm-Wilcoxon testleri ile `10` tekrarlı düşük yüklü kaynak ölçümleri (`results/kaynak_tuketimi_tekrarlar.csv`) eklenmiş.
+* `8` adet BBMD 300 DPI grafik (`bbmd_sekil1`–`bbmd_sekil8`), `6` temel şekil (`sekil0`–`sekil5`) ve Wireshark ekran görüntüleri eklenmiş.
+* 3 düğümlü Docker Compose ve Mininet laboratuvar topolojisi eklenmiş (`lab_topology/`).
+
+---
+
+## 11. Bilimsel Dürüstlük
+
+Bu depoda yalnızca fiilen çalıştırılan deneylerin ham verileri, manifestleri ve istatistiksel çıktıları raporlanmıştır. Pasif IDS alarmları aktif engelleme olarak sunulmamış; bellek içi karar süresi, paket serileştirme ve yerel loopback soket aktarımı ayrı katmanlarda raporlanmıştır.
+
+**Yazar:** Miray Çobanoğlu (`miraycobanogluu@gmail.com` · ORCID: `0009-0009-2929-5918`) — İstanbul Esenyurt Üniversitesi, Bilgisayar Mühendisliği Bölümü
