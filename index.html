@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPv4 Paket Parçalama Güvenliği | Miray Çobanoğlu</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-light: #1a2b4c;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --teal: #0d9488;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 31, 61, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.8rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .nav-brand {
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    /* Hero */
+    header.hero {
+      background: linear-gradient(135deg, #0b172d 0%, #1a2b4c 60%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 3.5rem 1.25rem 3.25rem;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      color: #dbeafe;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.1rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      line-height: 1.25;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #cbd5e1;
+      max-width: 780px;
+      margin: 0 auto 1.4rem;
+    }
+
+    .author-meta {
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      margin-bottom: 1.8rem;
+    }
+
+    .author-meta strong {
+      color: #ffffff;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.7rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--navy);
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 4rem;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem 1.25rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .kpi-value.accent {
+      color: var(--accent);
+    }
+
+    .kpi-value.teal {
+      color: var(--teal);
+    }
+
+    .kpi-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 0.3rem;
+    }
+
+    .kpi-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Sections */
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    section h2 {
+      font-size: 1.32rem;
+      color: var(--navy);
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent-soft);
+    }
+
+    section h3 {
+      font-size: 1.05rem;
+      color: var(--navy-light);
+      margin: 1.35rem 0 0.65rem;
+    }
+
+    p {
+      color: var(--text);
+      margin-bottom: 0.85rem;
+      font-size: 0.95rem;
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 0.95rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+      color: #1e3a8a;
+      margin: 1rem 0;
+    }
+
+    /* Policy Cards */
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+
+    .policy-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      background: #fcfdff;
+    }
+
+    .policy-card.highlight {
+      border-color: var(--accent);
+      background: #f5f9ff;
+    }
+
+    .policy-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: var(--navy);
+      margin-bottom: 0.45rem;
+    }
+
+    .policy-card.highlight .policy-tag {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .policy-card h4 {
+      font-size: 0.96rem;
+      margin-bottom: 0.35rem;
+      color: var(--navy);
+    }
+
+    .policy-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.85rem 0 1.25rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 600px;
+    }
+
+    th {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    tr.best td {
+      background: #eff6ff;
+      font-weight: 600;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Figures */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    figure {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    figure.full-span {
+      grid-column: 1 / -1;
+    }
+
+    figure img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+    }
+
+    figcaption {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.65rem;
+      text-align: center;
+    }
+
+    /* Code block */
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem 1.15rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      margin: 0.75rem 0 1rem;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+    }
+
+    p code, li code {
+      background: #f1f5f9;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    ul.clean-list {
+      padding-left: 1.2rem;
+      margin-bottom: 0.9rem;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 0.4rem;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.25rem 3rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+      section {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-brand" href="#">IPv4 Parçalama Güvenliği</a>
+      <div class="nav-links">
+        <a href="#ozet">Özet</a>
+        <a href="#yontem">Yöntem</a>
+        <a href="#bulgular">Bulgular</a>
+        <a href="#grafikler">Grafikler</a>
+        <a href="#calistirma">Kurulum</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="badge">İstanbul Esenyurt Üniversitesi · Bilgisayar Mühendisliği</span>
+      <h1>IPv4 Paket Parçalama Güvenliğinde Yeniden Birleştirme Politikalarının Tespit Başarımı ve Hesaplama Maliyeti Açısından Karşılaştırmalı Analizi</h1>
+      <p class="subtitle">
+        Dört soyut savunma politikasının (Stateless, First-Wins, Last-Wins ve Strict Overlap Rejection) altı trafik kategorisinde 12.400 kontrollü ölçüm, istatistiksel hipotez testleri ve Suricata 8.0.8 doğrulamasıyla incelenmesi.
+      </p>
+      <p class="author-meta">
+        <strong>Miray Çobanoğlu</strong> · Mühendislik ve Mimarlık Fakültesi · ORCID: <code>0009-0009-2929-5918</code>
+      </p>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="docs/BBMD_Makale_Kontrol.pdf" target="_blank" rel="noopener">
+          📄 Kontrol Makalesi (PDF)
+        </a>
+        <a class="btn btn-outline" href="https://github.com/miraycobanoglu/ipv4-parcalama-guvenligi" target="_blank" rel="noopener">
+          💻 GitHub Kaynak Kodları
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/miraycobanoglu/ipv4-parcalama-guvenligi/archive/refs/heads/main.zip">
+          📦 Projeyi İndir (ZIP)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-value">12.400</div>
+        <div class="kpi-label">Kontrollü Politika Ölçümü</div>
+        <div class="kpi-note">31 geçerli hücre × 100 örnek kimliği × 4 politika</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value teal">%100,00</div>
+        <div class="kpi-label">P4 DROP F1 (Saf İmza: %77,89)</div>
+        <div class="kpi-note">Normal trafikte %0,00 yanlış pozitif oranı (FPR)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value accent">0,01896 ms</div>
+        <div class="kpi-label">P4 Medyan Karar Süresi</div>
+        <div class="kpi-note">Düşük yük · %95 GA [0,01852; 0,01932] · 26.987,4 grup/s</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">Suricata 8.0.8</div>
+        <div class="kpi-label">Pasif IDS Doğrulaması</div>
+        <div class="kpi-note">1.910 paket / 310 akış PCAPNG · %43,33 P2 örtüşmesi</div>
+      </div>
+    </div>
+
+    <!-- Özet -->
+    <section id="ozet">
+      <h2>1. Çalışma Özeti ve Araştırma Sorusu</h2>
+      <p>
+        IPv4 ağlarında farklı maksimum iletim birimine (MTU) sahip bağlantılardan geçen veri paketleri 8 baytlık bloklar halinde parçalara bölünür (RFC 791). Parça boyutu ve <em>fragment offset</em> alanlarının esnekliği; durumsuz paket filtrelerinin küçük parçalara (<em>Tiny Fragment</em>) karşı kör kalmasına, durum bilgili güvenlik cihazlarının ise çakışan parçaları (<em>Overlapping Fragment</em>) hedef sistemden farklı yorumlayarak atlatılmasına yol açar.
+      </p>
+      <div class="callout">
+        <strong>Araştırma Sorusu:</strong> Altı farklı IPv4 trafik kategorisi ve 8–64 bayt parça boyutları altında dört soyut savunma politikası (<code>P1</code>–<code>P4</code>), saf imza tespiti, protokol anomalisi tespiti, kural tabanlı engelleme (<code>DROP</code>) ve hesaplama maliyeti açısından nasıl farklılaşmaktadır?
+      </div>
+      <p>
+        Çalışmada IPv4 standartları (<code>RFC 791</code>, <code>1858</code>, <code>3128</code>, <code>8900</code>) ile IPv6 standartları (<code>RFC 5722</code>, <code>8200</code>) açıkça ayrıştırılmış; 7/7 birim testiyle paket geçerliliği doğrulanmış; 412 adet temiz içerikli ancak protokol anomalili (<code>0/1</code>) kontrol akışı eklenerek güvenlik–hizmet sürekliliği ödünleşimi incelenmiştir.
+      </p>
+    </section>
+
+    <!-- Yöntem ve Politikalar -->
+    <section id="yontem">
+      <h2>2. Karşılaştırılan Politikalar ve Deney Tasarımı</h2>
+      <p>
+        Değerlendirilen dört politika belirli bir işletim sistemi çekirdeğinin birebir kopyası varsayılmadan soyut algoritmik karar modelleri olarak kurgulanmıştır:
+      </p>
+      <div class="policy-grid">
+        <div class="policy-card">
+          <span class="policy-tag">P1</span>
+          <h4>Stateless (Durumsuz)</h4>
+          <p>Parçaları birleştirmez; her parçanın yükünü tekil olarak imzaya karşı tarar, protokol anomalisi üretmez.</p>
+        </div>
+        <div class="policy-card">
+          <span class="policy-tag">P2</span>
+          <h4>First-Wins (İlk Gelen)</h4>
+          <p>Parçaları ofsetlerine göre birleştirir; çakışan bayt aralıklarında ilk gelen parçanın verisini korur.</p>
+        </div>
+        <div class="policy-card">
+          <span class="policy-tag">P3</span>
+          <h4>Last-Wins (Son Gelen)</h4>
+          <p>Parçaları birleştirir; çakışan bayt aralıklarında son gelen parçanın verisini üzerine yazar.</p>
+        </div>
+        <div class="policy-card highlight">
+          <span class="policy-tag">P4 · Sıkı Reddetme</span>
+          <h4>Strict Overlap Rejection</h4>
+          <p>Bayt çakışması veya eksik parça (<code>MF=0</code> yokluğu) gördüğü anda birleştirmeyi keser ve akışı erken reddeder.</p>
+        </div>
+      </div>
+
+      <h3>Deney Koşulları ve Sınırlılıklar</h3>
+      <ul class="clean-list">
+        <li><strong>Sabit Tohum ve Paket Yapısı:</strong> <code>SEED = 20261201</code>, 128 bayt IPv4 yükü (8B UDP başlığı + 120B bağımsız uygulama yükü), zararsız sentetik imza (<code>SYNTH_MAL_MARKER18</code>).</li>
+        <li><strong>Ampirik Pilot Elemesi:</strong> 36 aday hücreden (6 kategori × 6 boyut) boyut etkisiz 5 <code>Normal_Unfragmented</code> hücresi elenerek 31 geçerli hücre × 100 örnek kimliği × 4 politika = 12.400 ölçüm alınmıştır.</li>
+        <li><strong>Düşük Sistem Yükünde 10 Tekrar:</strong> <code>05_kaynak_olcumu.py</code> ile <code>loadavg: [2,917; 1,940; 2,375] → [3,483; 2,074; 2,419]</code> altında 10 tekrar × 5.000 grup ölçülmüştür.</li>
+        <li><strong>Loopback ve Topoloji Ayrımı:</strong> <code>127.0.0.1</code> UDP loopback süresi yerel soket ölçümüdür; <code>lab_topology/</code> (<code>MTU = 68B</code>) yapılandırması sunulmuş ancak canlı çok düğümlü deney fiilen yürütülmemiştir.</li>
+      </ul>
+    </section>
+
+    <!-- Bulgular -->
+    <section id="bulgular">
+      <h2>3. Temel Bulgular ve İstatistiksel Sonuçlar</h2>
+
+      <h3>3.1. Güvenlik Başarımı ve Hesaplama Maliyeti Özeti (Düşük Sistem Yükü)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Politika</th>
+              <th class="num">DROP F1</th>
+              <th class="num">Saf İmza F1</th>
+              <th class="num">Anomali F1</th>
+              <th class="num">FPR</th>
+              <th class="num">Medyan Süre (ms)</th>
+              <th class="num">%95 Bootstrap GA (ms)</th>
+              <th class="num">İş Hacmi Ort. (grup/s)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>P1_Stateless</code></td>
+              <td class="num">%58,91</td>
+              <td class="num">%67,02</td>
+              <td class="num">%0,00</td>
+              <td class="num">%0,00</td>
+              <td class="num">0,01333</td>
+              <td class="num">[0,01306; 0,01364]</td>
+              <td class="num">35.484,4</td>
+            </tr>
+            <tr>
+              <td><code>P2_First_Wins</code></td>
+              <td class="num">%91,62</td>
+              <td class="num">%90,65</td>
+              <td class="num">%100,00</td>
+              <td class="num">%0,00</td>
+              <td class="num">0,02714</td>
+              <td class="num">[0,02680; 0,02760]</td>
+              <td class="num">22.616,0</td>
+            </tr>
+            <tr>
+              <td><code>P3_Last_Wins</code></td>
+              <td class="num">%92,21</td>
+              <td class="num">%91,37</td>
+              <td class="num">%100,00</td>
+              <td class="num">%0,00</td>
+              <td class="num">0,02335</td>
+              <td class="num">[0,02301; 0,02386]</td>
+              <td class="num">23.493,0</td>
+            </tr>
+            <tr class="best">
+              <td><code>P4_Strict_Overlap_Rejection</code></td>
+              <td class="num">%100,00</td>
+              <td class="num">%77,89</td>
+              <td class="num">%100,00</td>
+              <td class="num">%0,00</td>
+              <td class="num">0,01896</td>
+              <td class="num">[0,01852; 0,01932]</td>
+              <td class="num">26.987,4</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Eşleştirilmiş örnek kimliği düzeyinde (<code>n = 100</code>) Friedman testi anlamlı fark göstermiştir (χ²(3) = 300,00, <em>p</em> = 9,949×10⁻⁶⁵, Kendall <em>W</em> = 1,0000); 6 ikili Holm düzeltmeli Wilcoxon testi anlamlıdır (<em>W</em> = 0,0, <em>p</em><sub>Holm</sub> = 2,338×10⁻¹⁷, <em>r</em> = 0,8682).
+      </p>
+
+      <h3>3.2. Bağımsız Pasif IDS Doğrulaması: Suricata 8.0.8 (310 Akış / 1.910 Paket)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Trafik Kategorisi</th>
+              <th class="num">Grup</th>
+              <th class="num">Suricata İmza</th>
+              <th class="num">Suricata Anomali</th>
+              <th class="num">P1 İmza</th>
+              <th class="num">P2 İmza</th>
+              <th class="num">P3 İmza</th>
+              <th class="num">P4 DROP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Normal_Unfragmented</code></td>
+              <td class="num">10</td><td class="num">%0,00</td><td class="num">%0,00</td>
+              <td class="num">%0,00</td><td class="num">%0,00</td><td class="num">%0,00</td><td class="num">%0,00</td>
+            </tr>
+            <tr>
+              <td><code>Normal_Fragmented</code></td>
+              <td class="num">60</td><td class="num">%0,00</td><td class="num">%0,00</td>
+              <td class="num">%0,00</td><td class="num">%0,00</td><td class="num">%0,00</td><td class="num">%0,00</td>
+            </tr>
+            <tr>
+              <td><code>Tiny_Fragment</code></td>
+              <td class="num">60</td><td class="num">%100,00</td><td class="num">%0,00</td>
+              <td class="num">%36,67</td><td class="num">%100,00</td><td class="num">%100,00</td><td class="num">%100,00</td>
+            </tr>
+            <tr>
+              <td><code>Out_of_Order</code></td>
+              <td class="num">60</td><td class="num">%100,00</td><td class="num">%0,00</td>
+              <td class="num">%35,00</td><td class="num">%100,00</td><td class="num">%100,00</td><td class="num">%100,00</td>
+            </tr>
+            <tr class="best">
+              <td><code>Overlapping_Fragment</code></td>
+              <td class="num">60</td><td class="num">%43,33</td><td class="num">%100,00</td>
+              <td class="num">%81,67</td><td class="num">%43,33</td><td class="num">%38,33</td><td class="num">%100,00</td>
+            </tr>
+            <tr>
+              <td><code>Incomplete_Fragment</code></td>
+              <td class="num">60</td><td class="num">%0,00</td><td class="num">%0,00</td>
+              <td class="num">%1,67</td><td class="num">%33,33</td><td class="num">%33,33</td><td class="num">%100,00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Grafikler -->
+    <section id="grafikler">
+      <h2>4. Sonuç Grafikleri ve Wireshark Doğrulaması</h2>
+      <div class="gallery">
+        <figure class="full-span">
+          <img src="results/grafikler/bbmd_sekil1_mimari.png" alt="Deney Mimarisi ve 3 Düğümlü Laboratuvar Topolojisi" loading="lazy" />
+          <figcaption>Şekil-1. (a) Yürütülen tek düğümlü deney mimarisi ile (b) yürütülmemiş isteğe bağlı 3 düğümlü MTU=68B topoloji tasarımı.</figcaption>
+        </figure>
+        <figure>
+          <img src="results/grafikler/bbmd_sekil2_f1_politikalar.png" alt="Politikaların F1-Skoru ve Protokol Anomalisi Karşılaştırması" loading="lazy" />
+          <figcaption>Şekil-2. Politikaların DROP ve saf imza F1 ayrımı ile protokol anomalisi F1 puanları.</figcaption>
+        </figure>
+        <figure>
+          <img src="results/grafikler/bbmd_sekil3_kategori_matrisi.png" alt="Trafik Kategorilerine Göre Politika Karar Matrisi" loading="lazy" />
+          <figcaption>Şekil-3. Altı trafik kategorisinde politika DROP karar matrisi (12.400 ölçüm).</figcaption>
+        </figure>
+        <figure>
+          <img src="results/grafikler/bbmd_sekil4_gecikme_bootstrap.png" alt="Düşük Sistem Yükünde Bellek İçi Süre ve Bootstrap GA" loading="lazy" />
+          <figcaption>Şekil-4. Düşük sistem yükünde medyan karar süresi ve %95 Bootstrap GA (n = 100).</figcaption>
+        </figure>
+        <figure>
+          <img src="results/grafikler/bbmd_sekil5_is_hacmi_tekrar.png" alt="10 Tekrarlı İş Hacmi ve Toplam Süre" loading="lazy" />
+          <figcaption>Şekil-5. 10 bağımsız tekrarda iş hacmi (grup/s) ve 5.000 grup toplam süresi (Ort. ± SS).</figcaption>
+        </figure>
+        <figure class="full-span">
+          <img src="results/grafikler/bbmd_sekil6_pcap_analizi.png" alt="PCAPNG Paket Düzeyi İnceleme" loading="lazy" />
+          <figcaption>Şekil-6. PCAPNG paket incelemesi: küçük parça blokları ve çakışan [8..40) bayt aralığı.</figcaption>
+        </figure>
+        <figure class="full-span">
+          <img src="results/grafikler/bbmd_sekil7_wireshark_ekran.png" alt="Wireshark Ekran Görüntüleri" loading="lazy" />
+          <figcaption>Şekil-7. Wireshark ekran görüntüleri: (a) parçalı trafik filtresi ve (b) 1.910 paket görünümü.</figcaption>
+        </figure>
+        <figure class="full-span">
+          <img src="results/grafikler/bbmd_sekil8_suricata_karsilastirma.png" alt="Suricata 8.0.8 Pasif Alarm Karşılaştırması" loading="lazy" />
+          <figcaption>Şekil-8. Suricata 8.0.8 pasif alarm oranları ile Python politika çıktılarının karşılaştırması.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Kurulum -->
+    <section id="calistirma">
+      <h2>5. Tekrarlanabilirlik: Kurulum ve Çalıştırma</h2>
+      <p>Projeyi <a href="https://github.com/miraycobanoglu/ipv4-parcalama-guvenligi/archive/refs/heads/main.zip" style="color: var(--accent); font-weight: 600; text-decoration: none;">ZIP arşivi olarak indirebilir</a> veya <code>git clone</code> ile klonlayarak Python 3.10+ ortamında aşağıdaki adımlarla çalıştırabilirsiniz:</p>
+      <pre><code>git clone https://github.com/miraycobanoglu/ipv4-parcalama-guvenligi.git
+cd ipv4-parcalama-guvenligi
+python3 -m venv venv       # Windows: py -m venv venv
+source venv/bin/activate   # Windows PowerShell: .env\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+python src/01_paket_dogrulama_testi.py
+python src/02_deney_motoru_v2.py
+python src/03_suricata_karsilastir.py
+python src/04_istatistik_analiz.py
+python src/05_kaynak_olcumu.py</code></pre>
+      <p>
+        Sistemde Suricata 8.x kuruluysa 3. adımdan önce <code>suricata -c suricata_config/suricata_v2.yaml -r data/deney_trafigi_v2.pcap -l results/suricata_logs</code> komutuyla PCAP kaydı yeniden analiz edilebilir; kurulu değilse arşivdeki hazır <code>results/suricata_logs/eve.json</code> otomatik olarak kullanılır. İsteğe bağlı 3 düğümlü yönlendirici (<code>MTU = 68 B</code>) yapılandırması için <code>lab_topology/README_TOPOLOJI.md</code> dosyasındaki Docker Compose veya Mininet adımları izlenebilir.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      <strong>Miray Çobanoğlu</strong> · İstanbul Esenyurt Üniversitesi, Bilgisayar Mühendisliği Bölümü · 2026<br />
+      <a href="https://github.com/miraycobanoglu/ipv4-parcalama-guvenligi" target="_blank" rel="noopener">GitHub Deposu</a> ·
+      <a href="docs/BBMD_Makale_Kontrol.pdf" target="_blank" rel="noopener">Kontrol PDF</a> ·
+      <a href="https://github.com/miraycobanoglu/ipv4-parcalama-guvenligi/archive/refs/heads/main.zip">Projeyi İndir (ZIP)</a>
+    </p>
+  </footer>
+
+</body>
+</html>
